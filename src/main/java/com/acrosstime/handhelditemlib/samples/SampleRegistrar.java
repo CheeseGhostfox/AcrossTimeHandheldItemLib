@@ -17,7 +17,6 @@
 package com.acrosstime.handhelditemlib.samples;
 
 import com.acrosstime.handhelditemlib.AcrossTimeHandheldItemLib;
-import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /**
@@ -26,15 +25,15 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public class SampleRegistrar {
 
     // 1. Test Scope Box Item (Right-click to Aim Down Sight & Zoom 4x)
-    public static final DeferredItem<TestScopeBoxItem> TEST_SCOPE_BOX = AcrossTimeHandheldItemLib.ITEMS.register(
+    public static final DeferredItem<TestScopeBoxItem> TEST_SCOPE_BOX = AcrossTimeHandheldItemLib.ITEMS.registerItem(
             "test_scope_box",
-            () -> new TestScopeBoxItem(new Item.Properties().stacksTo(1))
+            properties -> new TestScopeBoxItem(properties.stacksTo(1))
     );
 
     // 2. Test Melee Stick Item (Left-click to Swing & Swept Hitbox Detection)
-    public static final DeferredItem<TestMeleeStickItem> TEST_MELEE_STICK = AcrossTimeHandheldItemLib.ITEMS.register(
+    public static final DeferredItem<TestMeleeStickItem> TEST_MELEE_STICK = AcrossTimeHandheldItemLib.ITEMS.registerItem(
             "test_melee_stick",
-            () -> new TestMeleeStickItem(new Item.Properties().stacksTo(1).durability(250))
+            properties -> new TestMeleeStickItem(properties.stacksTo(1).durability(250))
     );
 
     /**

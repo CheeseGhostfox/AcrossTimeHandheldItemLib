@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[26.2,)"
+license = "Apache-2.0"
+showAsResourcePack = false
+
+[[mods]]
+modId = "${id}"
+version = "${version}"
+displayName = "${name}"
+description = '''Across Time Handheld Item Lib (越宙械基)
+面向 Minecraft 26.2 NeoForge 的高自由度手持物品基础设施框架库。
+提供 3D 模型渲染管线、动画状态机、双模式瞄准、动态扫掠伤害判定及多功能物品模版。'''
+authors = "CheeseGhostfox, Across Time Handheld Item Lib Authors"
+
+[[dependencies.${id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "${loader_version}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version}"
+ordering = "NONE"
+side = "BOTH"

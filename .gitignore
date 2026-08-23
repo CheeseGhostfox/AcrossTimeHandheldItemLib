@@ -1,0 +1,20 @@
+# TACZ 设计参考（只读，不进版本库）
+/tacz/
+
+# Gradle
+.gradle/
+build/
+run/
+.m2repo/
+/libs/
+/META-INF/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# 系统
+.DS_Store
+Thumbs.db

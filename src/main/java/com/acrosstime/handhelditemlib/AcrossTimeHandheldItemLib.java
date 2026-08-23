@@ -16,50 +16,43 @@
 
 package com.acrosstime.handhelditemlib;
 
-import org.slf4j.Logger;
-import com.mojang.logging.LogUtils;
+import com.acrosstime.handhelditemlib.samples.SampleRegistrar;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Mod(AcrossTimeHandheldItemLib.MODID)
 public class AcrossTimeHandheldItemLib {
-    public static final String MODID = "acrosstime_handhelditemlib";
-    public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
+    public static final String MODID = "acrosstime_handhelditemlib";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MODID);
+
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    public AcrossTimeHandheldItemLib(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TEST_TAB = CREATIVE_MODE_TABS.register("test_tab", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.acrosstime_handhelditemlib.test_tab"))
+            .icon(() -> SampleRegistrar.TEST_SCOPE_BOX.get().getDefaultInstance())
+            .displayItems((parameters, output) -> {
+                output.accept(SampleRegistrar.TEST_SCOPE_BOX.get());
+                output.accept(SampleRegistrar.TEST_MELEE_STICK.get());
+            }).build());
 
-        BLOCKS.register(modEventBus);
+    public AcrossTimeHandheldItemLib(IEventBus modEventBus, ModContainer modContainer) {
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
-        NeoForge.EVENT_BUS.register(this);
-
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-    }
-
-    private void commonSetup(FMLCommonSetupEvent event) {
-        LOGGER.info("Across Time Handheld Item Lib (NeoForge 26.2) Initialized!");
-    }
-
-    @SubscribeEvent
-    public void onServerStarting(ServerStartingEvent event) {
-        LOGGER.info("Across Time Handheld Item Lib server starting...");
+        LOGGER.info("Across Time Handheld Item Lib initialized successfully.");
     }
 }

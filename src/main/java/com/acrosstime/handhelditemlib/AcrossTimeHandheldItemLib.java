@@ -27,6 +27,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
@@ -44,14 +45,7 @@ public class AcrossTimeHandheldItemLib {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TEST_TAB = CREATIVE_MODE_TABS.register("test_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.acrosstime_handhelditemlib.test_tab"))
             .icon(() -> new ItemStack(Items.SPYGLASS))
-            .displayItems((parameters, output) -> {
-                if (SampleRegistrar.TEST_SCOPE_BOX.isBound()) {
-                    output.accept(SampleRegistrar.TEST_SCOPE_BOX.get());
-                }
-                if (SampleRegistrar.TEST_MELEE_STICK.isBound()) {
-                    output.accept(SampleRegistrar.TEST_MELEE_STICK.get());
-                }
-            }).build());
+            .build());
 
     public AcrossTimeHandheldItemLib(IEventBus modEventBus, ModContainer modContainer) {
         SampleRegistrar.init();
@@ -59,7 +53,16 @@ public class AcrossTimeHandheldItemLib {
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
+        modEventBus.addListener(this::addCreative);
+
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
         LOGGER.info("Across Time Handheld Item Lib initialized successfully.");
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == TEST_TAB.getKey()) {
+            event.accept(SampleRegistrar.TEST_SCOPE_BOX.get());
+            event.accept(SampleRegistrar.TEST_MELEE_STICK.get());
+        }
     }
 }

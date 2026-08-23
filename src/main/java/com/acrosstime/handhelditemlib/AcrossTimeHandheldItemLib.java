@@ -21,6 +21,8 @@ import com.acrosstime.handhelditemlib.samples.SampleRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -41,14 +43,17 @@ public class AcrossTimeHandheldItemLib {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TEST_TAB = CREATIVE_MODE_TABS.register("test_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.acrosstime_handhelditemlib.test_tab"))
-            .icon(() -> SampleRegistrar.TEST_SCOPE_BOX.get().getDefaultInstance())
+            .icon(() -> SampleRegistrar.TEST_SCOPE_BOX.isBound() ? new ItemStack(SampleRegistrar.TEST_SCOPE_BOX.get()) : new ItemStack(Items.SPYGLASS))
             .displayItems((parameters, output) -> {
-                output.accept(SampleRegistrar.TEST_SCOPE_BOX.get());
-                output.accept(SampleRegistrar.TEST_MELEE_STICK.get());
+                if (SampleRegistrar.TEST_SCOPE_BOX.isBound()) {
+                    output.accept(SampleRegistrar.TEST_SCOPE_BOX.get());
+                }
+                if (SampleRegistrar.TEST_MELEE_STICK.isBound()) {
+                    output.accept(SampleRegistrar.TEST_MELEE_STICK.get());
+                }
             }).build());
 
     public AcrossTimeHandheldItemLib(IEventBus modEventBus, ModContainer modContainer) {
-        // Ensure sample items are registered to DeferredRegister before event bus registration
         SampleRegistrar.init();
 
         ITEMS.register(modEventBus);

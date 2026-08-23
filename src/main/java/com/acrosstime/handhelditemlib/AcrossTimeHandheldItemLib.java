@@ -43,7 +43,7 @@ public class AcrossTimeHandheldItemLib {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TEST_TAB = CREATIVE_MODE_TABS.register("test_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.acrosstime_handhelditemlib.test_tab"))
-            .icon(() -> SampleRegistrar.TEST_SCOPE_BOX.isBound() ? new ItemStack(SampleRegistrar.TEST_SCOPE_BOX.get()) : new ItemStack(Items.SPYGLASS))
+            .icon(() -> new ItemStack(Items.SPYGLASS))
             .displayItems((parameters, output) -> {
                 if (SampleRegistrar.TEST_SCOPE_BOX.isBound()) {
                     output.accept(SampleRegistrar.TEST_SCOPE_BOX.get());

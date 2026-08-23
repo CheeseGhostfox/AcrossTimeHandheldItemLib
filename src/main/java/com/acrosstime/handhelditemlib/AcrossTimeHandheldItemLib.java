@@ -21,7 +21,6 @@ import com.acrosstime.handhelditemlib.samples.SampleRegistrar;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -49,6 +48,9 @@ public class AcrossTimeHandheldItemLib {
             }).build());
 
     public AcrossTimeHandheldItemLib(IEventBus modEventBus, ModContainer modContainer) {
+        // Ensure sample items are registered to DeferredRegister before event bus registration
+        SampleRegistrar.init();
+
         ITEMS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 

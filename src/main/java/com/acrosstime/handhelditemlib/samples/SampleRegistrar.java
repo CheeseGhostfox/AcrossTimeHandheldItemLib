@@ -36,4 +36,11 @@ public class SampleRegistrar {
             "test_melee_stick",
             () -> new TestMeleeStickItem(new Item.Properties().stacksTo(1).durability(250))
     );
+
+    /**
+     * Called during mod initialization to force class loading of sample items before registration events fire.
+     */
+    public static void init() {
+        // Class loading trigger
+    }
 }
